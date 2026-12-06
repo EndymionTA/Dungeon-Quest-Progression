@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.endymionta.dungeonquest.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "UpgradeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
