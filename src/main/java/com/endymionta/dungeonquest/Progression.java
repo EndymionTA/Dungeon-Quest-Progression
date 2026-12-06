@@ -12,7 +12,7 @@ public final class Progression {
  static {
   ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
   b.push("caps");
-  for (String id : new String[]{"attribute.name.generic.max_health","attribute.name.generic.knockback_resistance","attribute.name.generic.movement_speed","attribute.name.generic.attack_damage","attribute.name.generic.attack_speed","attribute.name.generic.luck","attribute.name.epicfight.staminar","attribute.name.epicfight.stamina_regen","attribute.name.epicfight.stun_armor","attribute.name.epicfight.armor_negation","attribute.name.epicfight.impact"}) {
+  for (String id : new String[]{"attribute.name.generic.max_health","attribute.name.generic.knockback_resistance","attribute.name.generic.movement_speed","attribute.name.generic.attack_damage","attribute.name.generic.attack_speed","attribute.name.generic.luck","attribute.name.epicfight.staminar","attribute.name.epicfight.stamina_regen","attribute.name.epicfight.stun_armor","attribute.name.epicfight.armor_negation","attribute.name.epicfight.impact","attribute.name.generic.critical_rate","attribute.name.generic.critical_damage","attribute.name.generic.draw_speed","attribute.name.generic.arrow_damage"}) {
    CAPS.put(id,b.defineInRange(id.replace('.', '_'),20,0,10000));
   }
   b.pop();
