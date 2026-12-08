@@ -4,9 +4,13 @@
   "package": "com.endymionta.dungeonquest.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "UpgradeMixin"
+    "UpgradeMixin",
+    "CostMixin"
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "client": [
+    "ClientCostMixin"
+  ]
 }
