@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="All Rights Reserved"
+[[mods]]
+modId="dqprogression"
+version="0.1.0"
+displayName="Dungeon Quest: Progression"
+authors="EndymionTA"
+description="Server-side progression restrictions for Player Stats."
+[[dependencies.dqprogression]]
+modId="playerstats"
+mandatory=true
+versionRange="[1.20.1-1.8.2]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.dqprogression]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"

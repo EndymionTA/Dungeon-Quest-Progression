@@ -1,0 +1,2 @@
+# v0.1.0 initial foundation
+Only eleven verified attribute description IDs are permitted initially. Critical and ranged IDs remain to be verified. Caps are fixed at 20 for this draft. The guard covers upgradeAttribute, not every possible direct applyUpgrade caller. No runtime smoke test is configured yet; do not distribute the build artifact as validated. Test with exact Player Stats 1.8.2 and Forge 47.4.28, then check upgrade 20/21, rejected requests, equipment bonuses, resets and persistence. No third-party JAR is redistributed.
