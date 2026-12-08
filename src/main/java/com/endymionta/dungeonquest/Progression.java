@@ -9,6 +9,8 @@ import net.minecraftforge.fml.common.Mod;
 public final class Progression {
  private static final Map<String, ForgeConfigSpec.IntValue> CAPS = new LinkedHashMap<>();
  private static final ForgeConfigSpec SPEC;
+ private static final ForgeConfigSpec.IntValue[] COSTS = new ForgeConfigSpec.IntValue[6];
+ private static final ForgeConfigSpec.IntValue[] THRESHOLDS = new ForgeConfigSpec.IntValue[5];
  static {
   ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
   b.push("caps");
@@ -16,8 +18,24 @@ public final class Progression {
    CAPS.put(id,b.defineInRange(id.replace('.', '_'),20,0,10000));
   }
   b.pop();
+  b.push("xpCosts");
+  int[] defaults = {5,10,15,20,25,30};
+  int[] thresholds = {10,25,50,75,100};
+  for (int i=0;i<6;i++) COSTS[i]=b.defineInRange("tier"+i+"Cost",defaults[i],1,10000);
+  for (int i=0;i<5;i++) THRESHOLDS[i]=b.defineInRange("tier"+(i+1)+"Start",thresholds[i],1,150000);
+  b.pop();
   SPEC=b.build();
  }
  public Progression() { ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER,SPEC); }
+ public static int xpCost(int count) {
+  int tier=0, previous=0;
+  for (int i=0;i<5;i++) {
+   int threshold=Math.max(previous+1,THRESHOLDS[i].get());
+   if(count<threshold) break;
+   tier=i+1;
+   previous=threshold;
+  }
+  return COSTS[tier].get();
+ }
  public static int cap(String id) { var value=CAPS.get(id); return value==null?0:value.get(); }
 }
