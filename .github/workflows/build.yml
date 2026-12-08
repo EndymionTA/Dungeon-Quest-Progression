@@ -25,7 +25,7 @@ jobs:
           printf '%s\n' '-Xmx3G' > user_jvm_args.txt
           curl --fail --retry 3 -L -o mods/playerstats.jar https://api.modrinth.com/maven/maven/modrinth/PmTr4iqm/Vvljup9F/PmTr4iqm-Vvljup9F.jar
           echo '185dcea81095bbc92b337d8eba95191bb6485162236cec514b445dcc55164975  mods/playerstats.jar' | sha256sum -c -
-          cp ../build/libs/dungeon-quest-progression-0.1.0.jar mods/
+          cp ../build/libs/dungeon-quest-progression-0.2.0.jar mods/
       - name: Start and stop Forge server
         run: |
           cd smoke
